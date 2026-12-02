@@ -73,7 +73,7 @@ content:
             type: string
             required: true
             pattern:
-              regex: "^(https?://|mailto:)"
+              regex: "^(https?://|mailto:).+$"
               message: "Tiene que empezar con https:// o mailto:"
 
   # ---------- Papers ----------
@@ -138,9 +138,9 @@ content:
             type: select
             options:
               values:
-                - name: in-progress
+                - value: in-progress
                   label: En proceso
-                - name: published
+                - value: published
                   label: Publicado
           - name: text
             label: Texto
@@ -157,7 +157,7 @@ content:
             type: string
             description: "Por ejemplo el link de SSRN, GitHub o Google Drive. Dejalo vacío si subís un PDF."
             pattern:
-              regex: "^$|^(https?://|/)"
+              regex: "^$|^(https?://|/).*$"
               message: "Tiene que empezar con https://"
           - name: file
             label: PDF
