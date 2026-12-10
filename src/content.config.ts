@@ -258,6 +258,8 @@ const site = defineCollection({
     name: text('tu nombre'),
     position: text('el cargo (por ejemplo Ph.D. Student in Economics)'),
     university: text('la universidad'),
+    // Otro nombre con el que te buscan (por ejemplo el completo). No se ve en la web: solo lo lee Google.
+    alternateName: optionalText,
     description: optionalText,
     photo: imagePath,
     cv: pdf,

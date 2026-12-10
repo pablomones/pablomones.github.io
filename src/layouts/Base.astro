@@ -8,6 +8,7 @@ import '../styles/global.css';
 import { getNav, getSite } from '../lib/content';
 import { formatDate, withBase } from '../lib/format';
 import { findImage } from '../lib/photo';
+import { GOOGLE_SITE_VERIFICATION, jsonLd } from '../lib/seo';
 import { getImage } from 'astro:assets';
 
 interface Props {
@@ -29,6 +30,26 @@ const built = new Date();
 // La foto también es la imagen que muestran WhatsApp, LinkedIn y otros al compartir el link.
 const photo = findImage(site.photo);
 const ogImage = photo ? await getImage({ src: photo, width: 800, format: 'jpg' }) : undefined;
+
+// Datos para Google (schema.org/Person), solo en el inicio: quién es Pablo, dónde trabaja y sus perfiles.
+const home = new URL(withBase('/'), Astro.site).href;
+const email = site.links.find((l) => l.url.startsWith('mailto:'))?.url.slice('mailto:'.length);
+const person =
+  current === 'about'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: site.name,
+        ...(site.alternateName && { alternateName: site.alternateName }),
+        url: home,
+        jobTitle: site.position,
+        affiliation: { '@type': 'CollegeOrUniversity', name: site.university },
+        ...(site.description && { description: site.description }),
+        ...(ogImage && { image: new URL(ogImage.src, Astro.site).href }),
+        ...(email && { email }),
+        sameAs: site.links.filter((l) => /^https?:\/\//.test(l.url)).map((l) => l.url),
+      }
+    : undefined;
 ---
 
 <!doctype html>
@@ -61,6 +82,8 @@ const ogImage = photo ? await getImage({ src: photo, width: 800, format: 'jpg' }
     }
     <meta name="twitter:card" content="summary" />
     <meta name="generator" content={Astro.generator} />
+    {GOOGLE_SITE_VERIFICATION.map((code) => <meta name="google-site-verification" content={code} />)}
+    {person && <script type="application/ld+json" set:html={jsonLd(person)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
   </head>

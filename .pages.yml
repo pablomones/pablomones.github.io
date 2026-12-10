@@ -37,6 +37,10 @@ content:
         label: Universidad
         type: string
         required: true
+      - name: alternateName
+        label: Otro nombre (para Google)
+        type: string
+        description: "Por ejemplo tu nombre completo, Pablo Mones Pazo. No se ve en la web: ayuda a que Google te encuentre si te buscan así."
       - name: description
         label: Descripción para Google
         type: text

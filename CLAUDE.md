@@ -11,6 +11,7 @@ El plan completo, con las decisiones, el modelo de contenido, las etapas, las pr
 - Repo: `origin` es `pablomones/pablomones.github.io` (Juani es colaborador). El remoto `juani` es el repo viejo de Juani y ya no se usa.
 - Editor: Pages CMS configurado y probado en `develop` (20/11): campo Reference, subida de PDFs, foto, botones de papers, "Estado o revista" con selector.
 - Guía para Pablo (etapa 6): https://claude.ai/artifact/PUGU9JAgBBngRff6wv8Qhd (entregada el 20/11).
+- Google Search Console (10/12): verificada con la cuenta de Juani (código en `src/lib/seo.ts`); datos schema.org/Person en el inicio. Falta agregar a Pablo como propietario.
 - Pendiente: Lighthouse y prueba en celulares reales.
 
 ## Stack
