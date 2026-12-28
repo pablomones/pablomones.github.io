@@ -6,8 +6,6 @@ date: 2026-12
 coauthors:
   - name: Jushan Bai
 arxiv: "2612.32262"
-attachments:
-  - file: /files/arma-panel-ifes-bai-mones.pdf
 abstract: >-
   We study dynamic panel data models with short time dimension $T$ and large
   cross-sectional dimension $N$ in which outcomes follow an ARMA($p_0, q_0$)
